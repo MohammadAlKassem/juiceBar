@@ -261,6 +261,19 @@ function Cart({ items, onClose, onChange, onRemove }) {
     </>
   );
 }
+function BottomCartBar({ count, total, onCart }) {
+  if (!count) return null;
+  return (
+    <button className="bottom-cart" onClick={onCart} aria-label="View your cart">
+      <span className="bottom-cart-icon"><ShoppingBag size={20} /></span>
+      <span className="bottom-cart-summary">
+        <strong>{count} {count === 1 ? "Item" : "Items"}</strong>
+        <span>Total: {money(total)}</span>
+      </span>
+      <span className="bottom-cart-action">View Cart <ArrowRight size={16} /></span>
+    </button>
+  );
+}
 function App() {
   const [active, setActive] = useState("all");
   const [cartOpen, setCartOpen] = useState(false);
@@ -302,10 +315,12 @@ function App() {
         : menuCategories.filter((c) => c.id === active),
     [active],
   );
+  const itemCount = items.reduce((s, i) => s + i.qty, 0);
+  const cartTotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   return (
     <>
       <Navbar
-        count={items.reduce((s, i) => s + i.qty, 0)}
+        count={itemCount}
         onCart={() => setCartOpen(true)}
       />
       <main>
@@ -384,6 +399,7 @@ function App() {
           onRemove={(key) => setItems((a) => a.filter((i) => i.key !== key))}
         />
       )}
+      <BottomCartBar count={itemCount} total={cartTotal} onCart={() => setCartOpen(true)} />
     </>
   );
 }
