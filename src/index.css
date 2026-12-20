@@ -1138,3 +1138,16 @@ a {
   .product-info { padding: 12px 12px 0; }
   .product-controls { padding: 0 12px 14px; }
 }
+
+/* Restore a more spacious desktop menu without scaling the whole page. */
+@media (min-width: 1000px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+}
+.product-info h3 { font-size: 18px; line-height: 1.25; }
+.product-controls .sizes button { min-height: 46px; font-size: 11px; }
+.product-controls .add { min-height: 46px; font-size: 13px; }
+@media (max-width: 430px) {
+  .product-info h3 { font-size: 16px; }
+  .product-controls .sizes button { min-height: 44px; }
+  .product-controls .add { min-height: 44px; }
+}
