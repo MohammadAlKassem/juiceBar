@@ -1,5 +1,8 @@
 const sizes = (values, labels = ["Small", "Medium", "Large"]) =>
   values.map((price, i) => ({ label: labels[i], price }));
+const productImages = {
+  lemonade: "/images/products/lemonade.jpg", "mint-lemonade": "/images/products/mint-lemonade.jpg", lemon: "/images/products/lemon.jpg", carrot: "/images/products/carrot.jpg", pomegranate: "/images/products/pomegranate.jpg", mango: "/images/products/mango.jpg", strawberry: "/images/products/strawberry.jpg", cocktail: "/images/products/cocktail.jpg", apple: "/images/products/apple.jpg", guava: "/images/products/guava.jpg", grapefruit: "/images/products/grapefruit.jpg", pineapple: "/images/products/pineapple.jpg", "pineapple-q": "/images/products/pineapple-q.jpg", avocado: "/images/products/avocado.jpg", hawaii: "/images/products/hawaii.jpg", "juice-bar": "/images/products/juice-bar.jpg", passion: "/images/products/passion.jpg", "mango-bottle": "/images/products/mango-bottle.jpg",
+};
 const item = (id, name, arabic, prices, category) => ({
   id,
   name,
@@ -8,6 +11,7 @@ const item = (id, name, arabic, prices, category) => ({
     ? sizes(prices, prices.length === 2 ? ["Medium", "Large"] : undefined)
     : [{ label: "Standard", price: prices }],
   category,
+  image: productImages[id],
 });
 const groups = {
   cups: [

@@ -42,6 +42,9 @@ function ProductCard({ item, category, onAdd }) {
   };
   return (
     <article className={`product product-${category.id}`}>
+      <div className="product-image-frame">
+        {item.image && <img className="product-image" src={item.image} alt={item.name} loading="lazy" />}
+      </div>
       <div className="card-ornament" aria-hidden="true" />
       <div className="product-body">
         <span className="arabic">{item.arabic}</span>

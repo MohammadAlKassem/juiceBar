@@ -24,4 +24,7 @@ button,a{ -webkit-tap-highlight-color:transparent }
   body{padding-bottom:92px}
 }
 @media(max-width:359px){.product-grid{grid-template-columns:1fr}.product-body{padding:18px}.product h3{font-size:17px}.bottom-cart-action{padding-inline:10px;font-size:12px}}
+.product-image{display:block;width:100%;height:145px;object-fit:cover}
+.product-image-frame{height:145px;display:grid;place-items:center;background:color-mix(in srgb,var(--card-bg) 55%,white);overflow:hidden}.product-image-frame .product-image{width:100%;height:100%;object-fit:contain;padding:8px}.product-image-frame:has(.product-image){background:#fffaf4}
+@media(max-width:800px){.product-image-frame{height:120px}.product-image-frame .product-image{padding:6px}}
 @media(min-width:801px){.bottom-cart{width:300px;left:auto;right:24px;transform:none}.bottom-cart-action{padding-inline:10px}}
