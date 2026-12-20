@@ -46,9 +46,11 @@ function ProductCard({ item, category, onAdd }) {
         {item.image && <img className="product-image" src={item.image} alt={item.name} loading="lazy" />}
       </div>
       <div className="card-ornament" aria-hidden="true" />
-      <div className="product-body">
+      <div className="product-info">
         <span className="arabic">{item.arabic}</span>
         <h3>{item.name}</h3>
+      </div>
+      <div className="product-controls">
         {item.sizes.length > 1 ? (
           <div className="sizes">
             {item.sizes.map((s) => (
